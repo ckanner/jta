@@ -98,7 +98,7 @@ cp -r skills/jta .claude/skills/
 - **自动检测**：使用 LLM 识别内容中的重要术语
 - **保留术语**：品牌名称、技术术语等永不翻译
 - **一致术语**：领域特定术语在所有内容中统一翻译
-- **可编辑词典**：保存到 `.jta-terminology.json`，支持手动优化
+- **可编辑词典**：保存到 `.jta/terminology.json`，支持手动优化
 
 ### 🔒 强大的格式保护
 
@@ -717,14 +717,12 @@ $ jta en.json --to zh
    API calls       15 (5 translate + 5 reflect + 5 improve)
 ```
 
-**生成的 `.jta-terminology.json`：**
+**生成的 `.jta/terminology.json`：**
 ```json
 {
-  "source_language": "en",
-  "preserve_terms": ["GitHub", "API", "OAuth"],
-  "consistent_terms": {
-    "en": ["repository", "commit", "pull request"]
-  }
+  "sourceLanguage": "en",
+  "preserveTerms": ["GitHub", "API", "OAuth"],
+  "consistentTerms": ["repository", "commit", "pull request"]
 }
 ```
 
@@ -1005,18 +1003,16 @@ jta en.json --to zh --verbose
 
 **问：如何处理自定义术语？**
 
-答：手动编辑 `.jta-terminology.json`：
+答：手动编辑 `.jta/terminology.json`：
 ```json
 {
-  "source_language": "en",
-  "preserve_terms": ["MyApp", "SpecialFeature"],
-  "consistent_terms": {
-    "en": ["user", "account", "settings"]
-  }
+  "sourceLanguage": "en",
+  "preserveTerms": ["MyApp", "SpecialFeature"],
+  "consistentTerms": ["user", "account", "settings"]
 }
 ```
 
-然后使用 `--skip-terms` 运行翻译以使用您的自定义词典。
+然后使用 `--skip-terminology` 运行翻译以使用您的自定义词典。
 
 **问：我可以在保存前查看翻译吗？**
 

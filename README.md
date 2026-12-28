@@ -98,7 +98,7 @@ See [skills/README.md](skills/README.md) for complete documentation on using Jta
 - **Automatic Detection**: Uses LLM to identify important terms in your content
 - **Preserve Terms**: Brand names, technical terms that should never be translated
 - **Consistent Terms**: Domain-specific terms translated uniformly across all content
-- **Editable Dictionary**: Saved to `.jta-terminology.json` for manual refinement
+- **Editable Dictionary**: Saved to `.jta/terminology.json` for manual refinement
 
 ### 🔒 Robust Format Protection
 
@@ -717,14 +717,12 @@ $ jta en.json --to zh
    API calls       15 (5 translate + 5 reflect + 5 improve)
 ```
 
-**Generated `.jta-terminology.json`:**
+**Generated `.jta/terminology.json`:**
 ```json
 {
-  "source_language": "en",
-  "preserve_terms": ["GitHub", "API", "OAuth"],
-  "consistent_terms": {
-    "en": ["repository", "commit", "pull request"]
-  }
+  "sourceLanguage": "en",
+  "preserveTerms": ["GitHub", "API", "OAuth"],
+  "consistentTerms": ["repository", "commit", "pull request"]
 }
 ```
 
@@ -1005,18 +1003,16 @@ A: Yes! All standard placeholder formats are automatically preserved:
 
 **Q: How do I handle custom terminology?**
 
-A: Edit `.jta-terminology.json` manually:
+A: Edit `.jta/terminology.json` manually:
 ```json
 {
-  "source_language": "en",
-  "preserve_terms": ["MyApp", "SpecialFeature"],
-  "consistent_terms": {
-    "en": ["user", "account", "settings"]
-  }
+  "sourceLanguage": "en",
+  "preserveTerms": ["MyApp", "SpecialFeature"],
+  "consistentTerms": ["user", "account", "settings"]
 }
 ```
 
-Then run translation with `--skip-terms` to use your custom dictionary.
+Then run translation with `--skip-terminology` to use your custom dictionary.
 
 **Q: Can I review translations before saving?**
 
